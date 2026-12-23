@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous Manipulation and Motion Planning for a 7-DoF Franka Panda | Ruida Si</title>
+<meta name="description" content="Stacking static blocks and catching moving ones with a Franka Panda, in Gazebo and on hardware.">
+<meta property="og:title" content="Autonomous Manipulation and Motion Planning for a 7-DoF Franka Panda">
+<meta property="og:description" content="Stacking static blocks and catching moving ones with a Franka Panda, in Gazebo and on hardware.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ruidaupenn.github.io/projects/franka-panda.html">
+<meta property="og:image" content="https://ruidaupenn.github.io/media/franka-hardware.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,100,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="back" href="../index.html#projects">← All projects</a>
+<h1>Autonomous Manipulation and Motion Planning for a 7-DoF Franka Panda</h1>
+<p class="meta">Nov 2026 – Dec 2026 · Team project, University of Pennsylvania · Instructor: Rachel Holladay</p>
+</div></header>
+<main class="wrap detail">
+
+<section>
+  <h2>Video demo</h2>
+  <figure>
+    <video src="../media/franka-hardware.mp4" poster="../media/franka-hardware.jpg" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="A Franka Panda lowers its gripper onto a block marked with AprilTags and picks it up"></video>
+    <figcaption>Picking up an AprilTag-marked block on the physical robot.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p>The robot has to build a tower from two kinds of blocks. Static blocks sit on a platform; dynamic blocks ride on a turning table and must be caught as they pass. The arm finds blocks through AprilTags seen by its wrist camera, plans a collision-free motion, and checks each placement with the same camera.</p>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <ul class="results">
+    <li><strong>96%</strong> Dynamic grasp success, Gazebo</li>
+    <li><strong>100%</strong> Static stacking success, Gazebo, one run</li>
+    <li><strong>≤ 0.7 mm</strong> Static stacking error, same run</li>
+  </ul>
+  <figure>
+    <video src="../media/franka-gazebo.mp4" poster="../media/franka-gazebo.jpg" width="960" height="540" controls muted loop playsinline preload="metadata" aria-label="Gazebo simulation of the arm stacking blocks from a platform, then from a turntable"></video>
+    <figcaption>Gazebo run at 12× speed: platform blocks first, then the turntable.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Planning and control</h2>
+  <ul>
+    <li>Forward kinematics, geometric Jacobians and null-space inverse kinematics for the 7-DoF arm.</li>
+    <li>Collision checking, with RRT-Connect and artificial potential fields for planning.</li>
+    <li>Cartesian trajectory tracking at 100 Hz for grasping and stacking.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Catching moving blocks</h2>
+  <p>RANSAC-based interception predicts where a cube will be. Visual servoing at 50 Hz then tracks it until the gripper has closed.</p>
+</section>
+
+<section>
+  <h2>From simulation to hardware</h2>
+  <p>On the physical Panda, inaccurate finger-width feedback made the software report failed releases that had not happened. I replaced the strict width checks with recalibrated thresholds and timeout/retry handling, and tested guarded motion to deal with stops triggered by contact.</p>
+  <div class="grid crop">
+    <figure><img src="../media/franka-tower-sim.jpg" width="800" height="600" alt="Simulated tower of grey and yellow blocks on a red platform"><figcaption>Finished tower in Gazebo.</figcaption></figure>
+    <figure><img src="../media/franka-stack.jpg" width="540" height="405" alt="Gripper of the physical Panda above two stacked blocks covered in AprilTags"><figcaption>Stacking on the physical robot.</figcaption></figure>
+  </div>
+</section>
+</main>
+<script src="../site.js"></script>
+</body>
+</html>

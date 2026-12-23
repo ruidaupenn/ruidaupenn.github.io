@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous Mobile Robot for Cube Pickup and Scoring | Ruida Si</title>
+<meta name="description" content="A differential-drive robot with a rack-and-pinion gripper, ESP32 firmware, Vive navigation and wall following.">
+<meta property="og:title" content="Autonomous Mobile Robot for Cube Pickup and Scoring">
+<meta property="og:description" content="A differential-drive robot with a rack-and-pinion gripper, ESP32 firmware, Vive navigation and wall following.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ruidaupenn.github.io/projects/mobile-robot.html">
+<meta property="og:image" content="https://ruidaupenn.github.io/media/wall-following.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,100,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="back" href="../index.html#projects">← All projects</a>
+<h1>Autonomous Mobile Robot for Cube Pickup and Scoring</h1>
+<p class="meta">Sep 2026 – Dec 2026 · Team project, University of Pennsylvania · Instructor: Jessica Weakly</p>
+</div></header>
+<main class="wrap detail">
+
+<section>
+  <h2>Video demo</h2>
+  <figure>
+    <video src="../media/wall-following.mp4" poster="../media/wall-following.jpg" width="960" height="540" controls muted loop playsinline preload="metadata" aria-label="MuJoCo simulation of the robot following the arena wall around obstacles"></video>
+    <figcaption>Wall following in MuJoCo, sped up. The coloured rays are the distance sensors.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p>A differential-drive robot that follows walls, drives to waypoints, and picks up cubes to score them. The work covered the whole machine: mechanical design, sensing, firmware and control.</p>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <ul class="results">
+    <li><strong>3 of 3</strong> Vive waypoints reached within 30 s</li>
+    <li><strong>92%</strong> Full wall-following laps within 60 s, 150 random MuJoCo trials</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Mechanical design</h2>
+  <p>The chassis and the 2-DOF gripper use laser-cut and 3D-printed parts. A rack and pinion closes the jaws, and a servo lifts them.</p>
+  <div class="grid crop">
+    <figure><img src="../media/rover-cad.jpg" width="1200" height="929" alt="CAD model of the robot with its blue gripper at the front"><figcaption>CAD assembly.</figcaption></figure>
+    <figure><img src="../media/rover-photo.jpg" width="1200" height="675" alt="Side of the real robot showing a drive wheel, caster and two distance sensors"><figcaption>Side distance sensors on the real robot.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Sensing and firmware</h2>
+  <p>Firmware on an ESP32-WROOM and an ESP32-S3 fuses two Vive trackers, sent over checksummed UART, with three calibrated VL53L0X time-of-flight sensors on I²C. Together they give wall distance, angle and pose in real time.</p>
+</section>
+
+<section>
+  <h2>Navigation and control</h2>
+  <p>Differential-drive inverse kinematics turn a motion command into wheel speeds. Encoder PI control with feedforward and anti-windup holds those speeds, and proportional heading steering points the robot at the next Vive waypoint.</p>
+  <figure class="diagram"><img src="../media/rover-waypoints.png" width="1500" height="713" alt="Diagram of dual Vive localization, a three-point waypoint route, and the state machine that turns, drives and advances to the next waypoint"><figcaption>Waypoint navigation from two Vive trackers.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Cube pickup</h2>
+  <p>A camera detects the cube and the robot aligns to it before gripping. I tuned the detection confidence and bounding-box thresholds from logs recorded on the robot.</p>
+  <figure class="diagram"><img src="../media/rover-pickup.png" width="1500" height="610" alt="Diagram of the image-plane error used for alignment, the approach, close and lift sequence, and the pickup state machine"><figcaption>Alignment and the approach, grip and lift sequence.</figcaption></figure>
+</section>
+</main>
+<script src="../site.js"></script>
+</body>
+</html>

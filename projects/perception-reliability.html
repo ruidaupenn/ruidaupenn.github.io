@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliability Analysis of Intelligent Vehicle Visual Perception Systems | Ruida Si</title>
+<meta name="description" content="How single and compound visual disturbances degrade YOLOv8n object detection on BDD100K.">
+<meta property="og:title" content="Reliability Analysis of Intelligent Vehicle Visual Perception Systems">
+<meta property="og:description" content="How single and compound visual disturbances degrade YOLOv8n object detection on BDD100K.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ruidaupenn.github.io/projects/perception-reliability.html">
+<meta property="og:image" content="https://ruidaupenn.github.io/media/bdd-fog.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,100,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="back" href="../index.html#projects">← All projects</a>
+<h1>Reliability Analysis of Intelligent Vehicle Visual Perception Systems</h1>
+<p class="meta">Jan 2026 – Jun 2026 · Undergraduate thesis, Chang’an University · Supervisor: Kaichao Zhang</p>
+</div></header>
+<main class="wrap detail">
+
+<section>
+  <h2>Overview</h2>
+  <p>Fog, rain or motion blur makes a car’s camera less reliable, and in practice they can occur together. I benchmarked YOLOv8n on paired clean and degraded BDD100K images, under 21 single-factor and 30 compound disturbances, to measure how much each one costs.</p>
+  <div class="grid three">
+    <figure><img src="../media/bdd-clean.jpg" width="480" height="269" alt="Street scene from a dashboard camera"><figcaption>Clean</figcaption></figure>
+    <figure><img src="../media/bdd-fog.jpg" width="480" height="269" alt="The same scene in heavy simulated fog"><figcaption>Fog</figcaption></figure>
+    <figure><img src="../media/bdd-rain.jpg" width="480" height="269" alt="The same scene in heavy simulated rain"><figcaption>Rain</figcaption></figure>
+    <figure><img src="../media/bdd-snow.jpg" width="480" height="269" alt="The same scene in heavy simulated snow"><figcaption>Snow</figcaption></figure>
+    <figure><img src="../media/bdd-low-light.jpg" width="480" height="269" alt="The same scene in simulated low light"><figcaption>Low light</figcaption></figure>
+    <figure><img src="../media/bdd-motion-blur.jpg" width="480" height="269" alt="The same scene with simulated motion blur"><figcaption>Motion blur</figcaption></figure>
+  </div>
+  <p class="note">Five of the seven simulated disturbances at high severity. Source image: BDD100K.</p>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <ul class="results">
+    <li><strong>24 of 30</strong> Compound disturbances that degraded detection more than either factor alone</li>
+    <li><strong>34.6%</strong> F1 left under severe fog with motion blur, relative to clean images</li>
+  </ul>
+  <p class="note">Small, distant and occluded objects were the most vulnerable, consistent with observations on the DAWN dataset.</p>
+</section>
+
+<section>
+  <h2>Simulating the disturbances</h2>
+  <p>Seven disturbances at three severity levels were applied to the same images, so the ground-truth labels stay valid. Fog follows the Beer–Lambert law, lighting effects use pseudo-depth maps, and motion blur comes from randomized camera motion. PSNR and SSIM measure how far each image was degraded.</p>
+  <div class="grid">
+    <figure><img src="../media/compound-clean.jpg" width="720" height="403" loading="lazy" alt="A white car ahead at a crossing, clean image"><figcaption>Clean</figcaption></figure>
+    <figure><img src="../media/compound-glare-blur.jpg" width="720" height="403" loading="lazy" alt="The same scene with glare and motion blur"><figcaption>Glare with motion blur</figcaption></figure>
+    <figure><img src="../media/compound-rain-blur.jpg" width="720" height="403" loading="lazy" alt="The same scene with rain and motion blur"><figcaption>Rain with motion blur</figcaption></figure>
+    <figure><img src="../media/compound-snow-dark.jpg" width="720" height="403" loading="lazy" alt="The same scene with snow and low light"><figcaption>Snow with low light</figcaption></figure>
+  </div>
+  <p class="note">Compound disturbances at high severity. Source image: BDD100K, license plate masked.</p>
+</section>
+
+<section>
+  <h2>Evaluation</h2>
+  <p>System-level metrics were mAP50, F1 and expected calibration error (ECE). Object-level results were broken down by size, distance, occlusion and truncation.</p>
+</section>
+
+<section>
+  <h2>Publication</h2>
+  <p>Wenhui Yu, Kaichao Zhang, <strong>Ruida Si</strong>. “Reliability-oriented evaluation of camera-based object detection under single and compound visual disturbances.” <em>Machine Vision and Applications</em>, under review, 2026.</p>
+</section>
+</main>
+<script src="../site.js"></script>
+</body>
+</html>
